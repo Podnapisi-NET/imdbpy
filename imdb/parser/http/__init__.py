@@ -436,49 +436,49 @@ class IMDbHTTPAccessSystem(IMDbBase):
         return self.smProxy.search_movie_parser.parse(cont, results=results)['data']
 
     def get_movie_main(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'reference')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'reference/')
         return self.mProxy.movie_parser.parse(cont, mdparse=self._mdparse)
 
     def get_movie_full_credits(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'fullcredits')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'fullcredits/')
         return self.mProxy.full_credits_parser.parse(cont)
 
     def get_movie_plot(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'plotsummary')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'plotsummary/')
         ret = self.mProxy.plot_parser.parse(cont, getRefs=self._getRefs)
         ret['info sets'] = ('plot', 'synopsis')
         return ret
 
     def get_movie_awards(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'awards')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'awards/')
         return self.mProxy.movie_awards_parser.parse(cont)
 
     def get_movie_taglines(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'taglines')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'taglines/')
         return self.mProxy.taglines_parser.parse(cont)
 
     def get_movie_keywords(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'keywords')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'keywords/')
         return self.mProxy.keywords_parser.parse(cont)
 
     def get_movie_alternate_versions(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'alternateversions')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'alternateversions/')
         return self.mProxy.alternateversions_parser.parse(cont, getRefs=self._getRefs)
 
     def get_movie_crazy_credits(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'crazycredits')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'crazycredits/')
         return self.mProxy.crazycredits_parser.parse(cont, getRefs=self._getRefs)
 
     def get_movie_goofs(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'goofs')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'goofs/')
         return self.mProxy.goofs_parser.parse(cont, getRefs=self._getRefs)
 
     def get_movie_quotes(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'quotes')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'quotes/')
         return self.mProxy.quotes_parser.parse(cont, getRefs=self._getRefs)
 
     def get_movie_release_dates(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'releaseinfo')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'releaseinfo/')
         ret = self.mProxy.releasedates_parser.parse(cont)
         ret['info sets'] = ('release dates', 'akas')
         return ret
@@ -488,27 +488,27 @@ class IMDbHTTPAccessSystem(IMDbBase):
     get_movie_release_info = get_movie_release_dates
 
     def get_movie_vote_details(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'ratings')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'ratings/')
         return self.mProxy.ratings_parser.parse(cont)
 
     def get_movie_trivia(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'trivia')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'trivia/')
         return self.mProxy.trivia_parser.parse(cont, getRefs=self._getRefs)
 
     def get_movie_connections(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'movieconnections')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'movieconnections/')
         return self.mProxy.connections_parser.parse(cont)
 
     def get_movie_technical(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'technical')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'technical/')
         return self.mProxy.tech_parser.parse(cont)
 
     def get_movie_locations(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'locations')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'locations/')
         return self.mProxy.locations_parser.parse(cont)
 
     def get_movie_soundtrack(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'soundtrack')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'soundtrack/')
         return self.mProxy.soundtrack_parser.parse(cont)
 
     def get_movie_reviews(self, movieID):
@@ -516,50 +516,50 @@ class IMDbHTTPAccessSystem(IMDbBase):
         return self.mProxy.reviews_parser.parse(cont)
 
     def get_movie_critic_reviews(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'criticreviews')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'criticreviews/')
         return self.mProxy.criticrev_parser.parse(cont)
 
     def get_movie_external_reviews(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'externalreviews')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'externalreviews/')
         return self.mProxy.externalrev_parser.parse(cont)
 
     def get_movie_external_sites(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'externalsites')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'externalsites/')
         ret = self.mProxy.externalsites_parser.parse(cont)
         ret['info sets'] = ('external sites', 'misc sites', 'sound clips',
                             'video sites', 'photo sites', 'official sites')
         return ret
 
     def get_movie_official_sites(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'officialsites')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'officialsites/')
         ret = self.mProxy.officialsites_parser.parse(cont)
         ret['info sets'] = ('external sites', 'misc sites', 'sound clips',
                             'video sites', 'photo sites', 'official sites')
         return ret
 
     def get_movie_misc_sites(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'miscsites')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'miscsites/')
         ret = self.mProxy.misclinks_parser.parse(cont)
         ret['info sets'] = ('external sites', 'misc sites', 'sound clips',
                             'video sites', 'photo sites', 'official sites')
         return ret
 
     def get_movie_sound_clips(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'soundsites')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'soundsites/')
         ret = self.mProxy.soundclips_parser.parse(cont)
         ret['info sets'] = ('external sites', 'misc sites', 'sound clips',
                             'video sites', 'photo sites', 'official sites')
         return ret
 
     def get_movie_video_clips(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'videosites')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'videosites/')
         ret = self.mProxy.videoclips_parser.parse(cont)
         ret['info sets'] = ('external sites', 'misc sites', 'sound clips',
                             'video sites', 'photo sites', 'official sites')
         return ret
 
     def get_movie_photo_sites(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'photosites')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'photosites/')
         ret = self.mProxy.photosites_parser.parse(cont)
         ret['info sets'] = ('external sites', 'misc sites', 'sound clips',
                             'video sites', 'photo sites', 'official sites')
@@ -577,7 +577,7 @@ class IMDbHTTPAccessSystem(IMDbBase):
         return data_d
 
     def get_movie_episodes(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'episodes')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'episodes/')
         data_d = self.mProxy.season_episodes_parser.parse(cont)
         if not data_d and 'data' in data_d:
             return {}
@@ -605,11 +605,11 @@ class IMDbHTTPAccessSystem(IMDbBase):
         return data_d
 
     def get_movie_faqs(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'faq')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'faq/')
         return self.mProxy.movie_faqs_parser.parse(cont, getRefs=self._getRefs)
 
     def get_movie_airing(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'tvschedule')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'tvschedule/')
         return self.mProxy.airing_parser.parse(cont)
 
     get_movie_tv_schedule = get_movie_airing
@@ -618,7 +618,7 @@ class IMDbHTTPAccessSystem(IMDbBase):
         return self.get_movie_plot(movieID)
 
     def get_movie_parents_guide(self, movieID):
-        cont = self._retrieve(self.urls['movie_main'] % movieID + 'parentalguide')
+        cont = self._retrieve(self.urls['movie_main'] % movieID + 'parentalguide/')
         return self.mProxy.parentsguide_parser.parse(cont)
 
     def _search_person(self, name, results):
@@ -635,35 +635,35 @@ class IMDbHTTPAccessSystem(IMDbBase):
         return self.get_person_main(personID)
 
     def get_person_biography(self, personID):
-        cont = self._retrieve(self.urls['person_main'] % personID + 'bio')
+        cont = self._retrieve(self.urls['person_main'] % personID + 'bio/')
         return self.pProxy.bio_parser.parse(cont, getRefs=self._getRefs)
 
     def get_person_awards(self, personID):
-        cont = self._retrieve(self.urls['person_main'] % personID + 'awards')
+        cont = self._retrieve(self.urls['person_main'] % personID + 'awards/')
         return self.pProxy.person_awards_parser.parse(cont)
 
     def get_person_other_works(self, personID):
-        cont = self._retrieve(self.urls['person_main'] % personID + 'otherworks')
+        cont = self._retrieve(self.urls['person_main'] % personID + 'otherworks/')
         return self.pProxy.otherworks_parser.parse(cont, getRefs=self._getRefs)
 
     def get_person_publicity(self, personID):
-        cont = self._retrieve(self.urls['person_main'] % personID + 'publicity')
+        cont = self._retrieve(self.urls['person_main'] % personID + 'publicity/')
         return self.pProxy.publicity_parser.parse(cont)
 
     def get_person_official_sites(self, personID):
-        cont = self._retrieve(self.urls['person_main'] % personID + 'officialsites')
+        cont = self._retrieve(self.urls['person_main'] % personID + 'officialsites/')
         return self.pProxy.person_officialsites_parser.parse(cont)
 
     def get_person_news(self, personID):
-        cont = self._retrieve(self.urls['person_main'] % personID + 'news')
+        cont = self._retrieve(self.urls['person_main'] % personID + 'news/')
         return self.pProxy.news_parser.parse(cont)
 
     def get_person_genres_links(self, personID):
-        cont = self._retrieve(self.urls['person_main'] % personID + 'filmogenre')
+        cont = self._retrieve(self.urls['person_main'] % personID + 'filmogenre/')
         return self.pProxy.person_genres_parser.parse(cont)
 
     def get_person_keywords_links(self, personID):
-        cont = self._retrieve(self.urls['person_main'] % personID + 'filmokey')
+        cont = self._retrieve(self.urls['person_main'] % personID + 'filmokey/')
         return self.pProxy.person_keywords_parser.parse(cont)
 
     def _search_company(self, name, results):
